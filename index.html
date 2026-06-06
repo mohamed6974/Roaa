@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Roaa! ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0a0c;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+    }
+
+    /* الشاشات الأساسية */
+    .screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+      z-index: 2;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* تصميم زر شاشة البدء الجديدة "جاهزة؟" */
+    .ready-btn {
+      font-size: 3.5rem;
+      font-family: 'Caveat', cursive;
+      color: #fff;
+      text-shadow: 0 0 10px #ff2a85, 0 0 20px #ff2a85;
+      padding: 15px 45px;
+      border: 2px solid #ff2a85;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background: rgba(255, 42, 133, 0.05);
+      box-shadow: 0 0 15px rgba(255, 42, 133, 0.2);
+    }
+
+    .ready-btn:hover {
+      transform: scale(1.1);
+      background: #ff2a85;
+      box-shadow: 0 0 25px #ff2a85, 0 0 50px #ff73b3;
+      text-shadow: none;
+    }
+
+    /* خلفية الماتريكس المحسنة */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.8;
+      filter: blur(0.5px);
+    }
+
+    /* الخلفية الفضائية العميقة */
+    #starsContainer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #1a0b2e 0%, #05020a 100%);
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 2.5s ease;
+    }
+
+    /* الشاشة 1: نيون العد التنازلي */
+    #countdownText {
+      font-size: 6rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 10px #ff2a85, 0 0 20px #ff2a85, 0 0 40px #ff73b3;
+      text-align: center;
+      letter-spacing: 2px;
+      transform: scale(0.8);
+      animation: neonPulse 1.5s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes neonPulse {
+      0% { transform: scale(0.95); text-shadow: 0 0 15px #ff2a85, 0 0 30px #ff2a85; }
+      100% { transform: scale(1.05); text-shadow: 0 0 25px #ff2a85, 0 0 50px #ff73b3, 0 0 70px #ff2a85; }
+    }
+
+    /* الشاشة 2: الدب والمظروف الفخم */
+    .bear-wrapper {
+      font-size: 6.5rem;
+      margin-bottom: 40px;
+      animation: floatAnimation 4s ease-in-out infinite;
+      filter: drop-shadow(0 10px 20px rgba(255, 42, 133, 0.2));
+    }
+
+    .bear-title {
+      font-size: 2.2rem;
+      font-family: 'Caveat', cursive;
+      color: #ff73b3;
+      text-align: center;
+      margin-top: 15px;
+      text-shadow: 0 0 10px rgba(255, 115, 179, 0.5);
+    }
+
+    /* تصميم المظروف الاحترافي */
+    .envelope-box {
+      width: 140px;
+      height: 100px;
+      background: linear-gradient(135deg, #ff4097, #ff1493);
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(255, 20, 147, 0.4), inset 0 2px 5px rgba(255,255,255,0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.12) rotate(2deg);
+    }
+
+    .envelope-box .heart-icon {
+      font-size: 2.5rem;
+      color: #fff;
+      animation: heartPulse 1s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes floatAnimation {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    /* الشاشة 3: مكدس كروت البولاروايد الاحترافي */
+    .stack-container {
+      position: relative;
+      width: 320px;
+      height: 420px;
+      perspective: 1000px;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      padding: 16px 16px 32px 16px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+      border-radius: 8px;
+      color: #2c2c2c;
+      transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.7s ease;
+      cursor: pointer;
+      transform-origin: center bottom;
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .polaroid-card .msg-box {
+      margin-top: 20px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.75rem;
+      text-align: center;
+      color: #4a4a4a;
+      font-weight: 700;
+    }
+
+    /* شاشة 4: تجميع شكل القلب النهائي */
+    #heartPhotosContainer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* أنيميشن جماعي لجعل كامل القلب يطفو وينبض */
+    .floating-heart-group {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: heartGroupFloat 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes heartGroupFloat {
+      0% { transform: translateY(0) scale(0.98); }
+      100% { transform: translateY(-15px) scale(1.02); }
+    }
+
+    .mini-photo {
+      position: absolute;
+      width: 80px;
+      height: 100px;
+      background: white;
+      padding: 4px 4px 14px 4px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      border-radius: 3px;
+      opacity: 0;
+      transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .mini-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* الكارت السري المتوهج بمنتصف القلب */
+    #centerMessage {
+      position: absolute;
+      font-family: 'Caveat', cursive;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 10px #ff2a85, 0 0 20px #ff2a85;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 10;
+      text-align: center;
+      pointer-events: none;
+      line-height: 1.4;
+    }
+
+    #centerMessage.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/pma6i7.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="matrixCanvas"></canvas>
+  <div id="starsContainer"></div>
+
+  <div id="screen0" class="screen active">
+    <div class="ready-btn" onclick="startEverything()">جاهزه؟ ✨</div>
+  </div>
+
+  <div id="screen1" class="screen">
+    <h1 id="countdownText">3</h1>
+  </div>
+
+  <div id="screen2" class="screen">
+    <div class="bear-wrapper">
+      💋🥳✨
+      <div class="bear-title">هديه بسيطه يا رؤي 👀</div>
+	 <div class="bear-title">احلي من يتم20 😂♥️</div>
+	
+    </div>
+    <div class="envelope-box" onclick="startPhotoSlides()">
+      <div class="heart-icon">❤️</div>
+    </div>
+  </div>
+
+  <div id="screen3" class="screen">
+    <div class="stack-container" id="slidesContainer"></div>
+  </div>
+
+  <div id="screen4" class="screen">
+    <div id="heartPhotosContainer">
+      <div id="centerMessage">I Love You <br> Roaa 💖 <br> H.B.D 🤩 </div>
+      <div id="innerHeartGroup" class="floating-heart-group"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- البيانات الأساسية المعدلة باسم رؤى (Roaa) ---
+    const sequenceWords = ["3", "2", "1", "HAPPY", "DAY", "TO", "ROAA", "😚✨"];
+    
+    const polaroidData = [
+      { img: "https://i.postimg.cc/7Y3sdtVH/IMG-0389.jpg", msg: "Happy Birthday Roaa 💖" },
+      { img: "https://i.postimg.cc/QdNbP8C5/IMG-0391.jpg", msg: "كل سنه وانتي طيبه يروح قلبي🫂" },
+      { img: "https://i.postimg.cc/8CjbpZht/IMG-0390.jpg", msg: "مين العسل دا يناس💋💕" }
+    ];
+
+    const heartImages = Array.from({length: 22}, (_, i) => `https://picsum.photos/120/150?random=${i+10}`);
+
+    const music = document.getElementById('bgMusic');
+    
+    function tryPlayMusic() {
+      if (music) {
+        music.play().catch(error => {
+          console.log("تعذر تشغيل الصوت تلقائياً.");
+        });
+      }
+    }
+
+    // --- إعداد تأثير الماتريكس الوردي ---
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "ROAAرؤىHBD1234567890💝✨✨";
+    const charArr = chars.split("");
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const rainDrops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(10, 10, 12, 0.06)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#ff2a85'; 
+      ctx.font = `600 ${fontSize}px monospace`;
+
+      for (let i = 0; i < rainDrops.length; i++) {
+        const text = charArr[Math.floor(Math.random() * charArr.length)];
+        ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+        if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          rainDrops[i] = 0;
+        }
+        rainDrops[i]++;
+      }
+    }
+    
+    let matrixInterval;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // --- الدالة الأساسية لبدء التجربة كاملة عند الضغط على الزر ---
+    function startEverything() {
+      // 1. تشغيل الموسيقى فوراً لتخطي حظر المتصفحات
+      tryPlayMusic();
+      
+      // 2. إخفاء شاشة "جاهزة؟" والانتقال لشاشة العد التنازلي
+      document.getElementById('screen0').classList.remove('active');
+      document.getElementById('screen1').classList.add('active');
+      
+      // 3. تشغيل كود تأثير الماتريكس في الخلفية
+      matrixInterval = setInterval(drawMatrix, 33);
+      
+      // 4. بدء تتابع كلمات العد التنازلي بعد مهلة بسيطة
+      setTimeout(runSequence, 400);
+    }
+
+    // --- منطق تعاقب نصوص الماتريكس الفاخر ---
+    const countdownText = document.getElementById('countdownText');
+    let wordIndex = 0;
+
+    function runSequence() {
+      if (wordIndex < sequenceWords.length) {
+        countdownText.innerText = sequenceWords[wordIndex];
+        wordIndex++;
+        setTimeout(runSequence, 1000);
+      } else {
+        document.getElementById('screen1').classList.remove('active');
+        clearInterval(matrixInterval);
+        canvas.style.transition = 'opacity 1.5s';
+        canvas.style.opacity = '0';
+        
+        const starsBg = document.getElementById('starsContainer');
+        starsBg.style.opacity = '1';
+        createStars();
+        
+        setTimeout(() => {
+          document.getElementById('screen2').classList.add('active');
+        }, 600);
+      }
+    }
+
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      for (let i = 0; i < 120; i++) {
+        const star = document.createElement('div');
+        star.style.position = 'absolute';
+        star.style.width = Math.random() * 2.5 + 'px';
+        star.style.height = star.style.width;
+        star.style.backgroundColor = '#fff';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.borderRadius = '50%';
+        star.style.opacity = Math.random();
+        star.style.boxShadow = '0 0 10px rgba(255,255,255,0.5)';
+        container.appendChild(star);
+      }
+    }
+
+    // --- كروت البولاروايد ---
+    let currentSlide = 0;
+    const slidesContainer = document.getElementById('slidesContainer');
+
+    function startPhotoSlides() {
+      document.getElementById('screen2').classList.remove('active');
+      document.getElementById('screen3').classList.add('active');
+      setupSlides();
+    }
+
+    function setupSlides() {
+      polaroidData.forEach((data, index) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.style.zIndex = polaroidData.length - index;
+        
+        const randomRotation = (Math.random() - 0.5) * 12; 
+        card.style.transform = `rotate(${randomRotation}deg) translateY(${index * 4}px)`;
+
+        card.innerHTML = `
+          <img src="${data.img}" alt="Moments">
+          <div class="msg-box">${data.msg}</div>
+        `;
+
+        card.addEventListener('click', () => {
+          if(index === currentSlide) {
+            card.style.transform = `translate(${window.innerWidth + 200}px, -80px) rotate(45deg) scale(0.9)`;
+            card.style.opacity = '0';
+            currentSlide++;
+            
+            if (currentSlide === polaroidData.length) {
+              setTimeout(startHeartFinale, 800);
+            }
+          }
+        });
+
+        slidesContainer.appendChild(card);
+      });
+    }
+
+    // --- تأثير تجميع شكل القلب النهائي ---
+    function startHeartFinale() {
+      document.getElementById('screen3').classList.remove('active');
+      document.getElementById('screen4').classList.add('active');
+
+      const innerGroup = document.getElementById('innerHeartGroup');
+      const totalPhotos = heartImages.length;
+
+      heartImages.forEach((imgUrl, index) => {
+        const t = (index / totalPhotos) * 2 * Math.PI;
+        
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+        
+        const isMobile = window.innerWidth < 600;
+        const scale = isMobile ? 8.5 : 15; 
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        const posX = centerX + x * scale - 40;
+        const posY = centerY - y * scale - 50;
+
+        const miniCard = document.createElement('div');
+        miniCard.className = 'mini-photo';
+        
+        miniCard.style.left = (Math.random() * window.innerWidth) + 'px';
+        miniCard.style.top = (Math.random() * window.innerHeight) + 'px';
+        miniCard.style.transform = `rotate(${(Math.random() - 0.5) * 360}deg) scale(0.2)`;
+        
+        miniCard.innerHTML = `<img src="${imgUrl}" alt="heart-pic">`;
+        innerGroup.appendChild(miniCard);
+
+        setTimeout(() => {
+          miniCard.style.left = `${posX}px`;
+          miniCard.style.top = `${posY}px`;
+          miniCard.style.opacity = '1';
+          miniCard.style.transform = `rotate(${Math.sin(t) * 10}deg) scale(1)`;
+        }, index * 90 + 300);
+      });
+
+      setTimeout(() => {
+        document.getElementById('centerMessage').classList.add('show');
+      }, (totalPhotos * 90) + 1200);
+    }
+  </script>
+</body>
+</html>
